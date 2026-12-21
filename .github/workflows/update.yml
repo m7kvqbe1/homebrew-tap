@@ -1,0 +1,43 @@
+name: Update
+
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  crate:
+    name: Crate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Move the cask to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=$(gh release view -R m7kvqbe1/crate --json tagName --jq .tagName)
+          version=${tag#v}
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/crate.rb)
+          if [ "$version" = "$current" ]; then
+            echo "Crate is already at $version"
+            exit 0
+          fi
+          digest=$(gh release view "$tag" -R m7kvqbe1/crate --json assets --jq '.assets[] | select(.name == "Crate_aarch64.dmg") | .digest')
+          sha=${digest#sha256:}
+          curl -fsSL -o crate.dmg "https://github.com/m7kvqbe1/crate/releases/download/$tag/Crate_aarch64.dmg"
+          echo "$sha  crate.dmg" | sha256sum -c -
+          rm crate.dmg
+          sed -i -e "s/^  version \".*\"$/  version \"$version\"/" -e "s/^  sha256 \".*\"$/  sha256 \"$sha\"/" Casks/crate.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "crate $version"
+          git push
