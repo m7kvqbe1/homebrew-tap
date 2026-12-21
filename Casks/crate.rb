@@ -2,8 +2,7 @@ cask "crate" do
   version "1.20.0"
   sha256 "85c3b1089c4355ff06b9a9fc16789f534f902630b2c656954f01e0ec68ddd4a7"
 
-  url "https://github.com/m7kvqbe1/crate/releases/download/v#{version}/Crate_aarch64.dmg",
-      verified: "github.com/m7kvqbe1/crate/"
+  url "https://github.com/m7kvqbe1/crate/releases/download/v#{version}/Crate_aarch64.dmg"
   name "Crate"
   desc "Sort a DJ library into crates by sound and mix them"
   homepage "https://cratemix.app/"
