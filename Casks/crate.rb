@@ -1,6 +1,6 @@
 cask "crate" do
-  version "1.24.0"
-  sha256 "4d5c08f98ab6d85ba1f02f956a122995ab2a4299169eb6cb0a2e15113846af85"
+  version "1.26.1"
+  sha256 "385b1f0d2e413e4e3ff129774c82a310452ad2333f6d976d1cb97f028f57df30"
 
   url "https://github.com/m7kvqbe1/crate/releases/download/v#{version}/Crate_aarch64.dmg"
   name "Crate"
