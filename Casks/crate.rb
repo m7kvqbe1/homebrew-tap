@@ -9,6 +9,7 @@ cask "crate" do
 
   livecheck do
     url :url
+    regex(/^v?(\d+(?:\.\d+)+-beta)$/i)
     strategy :github_latest
   end
 
